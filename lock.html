@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECURITY ALERT</title>
+
+<style>
+body {
+    margin:0;
+    background:black;
+    color:red;
+    font-family: monospace;
+    text-align:center;
+}
+
+.container {
+    margin-top:20%;
+}
+
+h1 {
+    font-size:28px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+input {
+    padding:10px;
+    margin-top:15px;
+    text-align:center;
+}
+
+button {
+    padding:10px;
+    margin-top:10px;
+    background:red;
+    border:none;
+    color:white;
+}
+
+.timer {
+    font-size:24px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⚠ SYSTEM BREACHED ⚠</h1>
+    <p>Data anda sedang dihapus...</p>
+    <div class="timer" id="timer">60</div>
+
+    <input type="password" id="code" placeholder="Masukkan kode">
+    <br>
+    <button onclick="unlock()">UNLOCK</button>
+</div>
+
+<script>
+// TIMER
+let time = 60;
+let timerEl = document.getElementById("timer");
+
+let countdown = setInterval(() => {
+    time--;
+    timerEl.innerText = time;
+
+    if (time <= 0) {
+        document.body.innerHTML = "<h1 style='color:red'>DATA TERHAPUS 💀</h1>";
+        clearInterval(countdown);
+    }
+}, 1000);
+
+// UNLOCK
+function unlock(){
+    let code = document.getElementById("code").value;
+
+    if(code === "7777"){
+        exitPrank();
+    } else {
+        alert("Kode salah!");
+        vibrate();
+    }
+}
+
+// GETAR (masih ada biar efek)
+function vibrate(){
+    if(navigator.vibrate){
+        navigator.vibrate([200,100,200]);
+    }
+}
+
+// BLOK BACK
+history.pushState(null,null,location.href);
+window.onpopstate = function(){
+    history.go(1);
+}
+
+// EXIT FUNCTION
+function exitPrank(){
+    document.body.innerHTML = "<h1 style='color:lime'>DEVICE SAFE ✅</h1>";
+}
+
+// TAP 5X CEPAT (RAHASIA)
+let tapCount = 0;
+document.body.addEventListener("click", ()=>{
+    tapCount++;
+    setTimeout(()=> tapCount=0,1000);
+
+    if(tapCount >= 5){
+        exitPrank();
+    }
+});
+</script>
+
+</body>
+  </html>
